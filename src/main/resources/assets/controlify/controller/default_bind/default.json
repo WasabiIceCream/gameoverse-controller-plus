@@ -1,0 +1,145 @@
+{
+  "defaults": {
+    "gameoverse_controller_plus:spell_slot_1": [
+      {
+        "modifiers": [
+          "controlify:button/left_shoulder"
+        ],
+        "trigger": "controlify:button/south"
+      }
+    ],
+    "gameoverse_controller_plus:spell_slot_5": [
+      {
+        "modifiers": [
+          "controlify:button/right_shoulder"
+        ],
+        "trigger": "controlify:button/south"
+      }
+    ],
+    "gameoverse_controller_plus:spell_slot_2": [
+      {
+        "modifiers": [
+          "controlify:button/left_shoulder"
+        ],
+        "trigger": "controlify:button/west"
+      }
+    ],
+    "gameoverse_controller_plus:spell_slot_6": [
+      {
+        "modifiers": [
+          "controlify:button/right_shoulder"
+        ],
+        "trigger": "controlify:button/west"
+      }
+    ],
+    "gameoverse_controller_plus:spell_slot_3": [
+      {
+        "modifiers": [
+          "controlify:button/left_shoulder"
+        ],
+        "trigger": "controlify:button/north"
+      }
+    ],
+    "gameoverse_controller_plus:spell_slot_7": [
+      {
+        "modifiers": [
+          "controlify:button/right_shoulder"
+        ],
+        "trigger": "controlify:button/north"
+      }
+    ],
+    "gameoverse_controller_plus:spell_slot_4": [
+      {
+        "modifiers": [
+          "controlify:button/left_shoulder"
+        ],
+        "trigger": "controlify:button/east"
+      }
+    ],
+    "gameoverse_controller_plus:spell_slot_8": [
+      {
+        "modifiers": [
+          "controlify:button/right_shoulder"
+        ],
+        "trigger": "controlify:button/east"
+      }
+    ],
+    "controlify_modded:key.puffish_skills.open": [
+      {
+        "modifiers": [
+          "controlify:button/left_shoulder"
+        ],
+        "trigger": "controlify:button/right_shoulder"
+      },
+      {
+        "modifiers": [
+          "controlify:button/right_shoulder"
+        ],
+        "trigger": "controlify:button/left_shoulder"
+      }
+    ],
+    "controlify_modded:key.oracle_index.open": [
+      "controlify:button/back"
+    ],
+    "controlify_modded:key.apotheosis.open_world_tier_select": [
+      "controlify:button/north"
+    ],
+    "controlify_modded:mapstitch.key.open_world_map": [
+      "controlify:button/dpad_up"
+    ],
+    "gameoverse_controller_plus:spyglass": [
+      "controlify:button/dpad_up"
+    ],
+    "gameoverse_controller_plus:crawl": [
+      "controlify:button/dpad_down"
+    ],
+    "gameoverse_controller_plus:drop_one": [
+      "controlify:button/dpad_down"
+    ],
+    "controlify_modded:key.hotbarslotcycling.cycle_left": [
+      "controlify:button/dpad_left"
+    ],
+    "controlify:pick_block": [
+      {
+        "input": "controlify:button/dpad_left",
+        "gesture": "long_press"
+      }
+    ],
+    "controlify_modded:key.apotheosis.toggle_attribute_bonuses": [
+      "controlify:button/dpad_right"
+    ],
+    "controlify:radial_menu": [
+      {
+        "input": "controlify:button/dpad_right",
+        "gesture": "long_hold"
+      }
+    ],
+    "gameoverse_controller_plus:zoom_in": [
+      "controlify:button/right_shoulder"
+    ],
+    "gameoverse_controller_plus:zoom_out": [
+      "controlify:button/left_shoulder"
+    ],
+    "gameoverse_controller_plus:astronomy_mode": [
+      "controlify:button/north"
+    ],
+    "gameoverse_controller_plus:astronomy_info": [
+      "controlify:button/west"
+    ],
+    "gameoverse_controller_plus:jei_show_recipe": [
+      "controlify:button/right_stick"
+    ],
+    "gameoverse_controller_plus:jei_show_uses": [
+      "controlify:button/right_stick"
+    ],
+    "gameoverse_controller_plus:jei_recipe_back": [
+      "controlify:button/north"
+    ],
+    "controlify:open_chat": [],
+    "controlify:drop": [],
+    "controlify:drop_stack": [],
+    "controlify:pick_block_nbt": [],
+    "controlify:show_player_list": [],
+    "controlify:inv_swap_offhand": []
+  }
+}

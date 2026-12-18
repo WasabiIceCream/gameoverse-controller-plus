@@ -1,54 +1,106 @@
 package net.gameoverse.controllerplus.client;
 
-import dev.isxander.controlify.api.ControlifyApi;
-import dev.isxander.controlify.api.bind.InputBinding;
-import dev.isxander.controlify.api.bind.InputBindingSupplier;
-import dev.isxander.controlify.api.entrypoint.ControlifyEntrypoint;
-import dev.isxander.controlify.api.entrypoint.InitContext;
-import dev.isxander.controlify.api.entrypoint.PreInitContext;
-import dev.isxander.controlify.api.event.ControlifyEvents;
-import dev.isxander.controlify.bindings.BindContext;
-import net.gameoverse.controllerplus.config.ConfigScreen;
-import net.minecraft.client.Minecraft;
+import dev.isxander.controlify.api.ControlifyEntrypoint;
+import dev.isxander.controlify.api.ControlifyEvents;
+import dev.isxander.controlify.api.action.ActionAccessor;
+import dev.isxander.controlify.api.action.ActionEvents;
+import dev.isxander.controlify.api.action.ActionLayerMode;
+import dev.isxander.controlify.api.action.ActionSpec;
+import dev.isxander.controlify.api.action.BuiltinActionLayers;
+import dev.isxander.controlify.api.controllermanager.ControllerEvents;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import net.minecraft.resources.Identifier;
 
-/** Controlify entrypoint: our own "open config" binding and lifecycle events. */
+/**
+ * Controlify 4 entrypoint: our layers and actions. How each action is triggered (tap, long press, hold, repeat) is in
+ * {@code assets/controlify/controller/activators.json}, its default buttons in {@code .../default_bind/default.json};
+ * both are resource data, and players rebind everything in Controlify's own controls screen. The same files give
+ * Controlify's automatic actions for other mods' key mappings (Skill Forest, Guide, World Tier, map, hotbar row,
+ * boots toggle) their gestures and buttons, so those need no code here.
+ */
 public final class ControllerPlusControlify implements ControlifyEntrypoint {
-    private static final Logger LOG = LoggerFactory.getLogger(ControllerPlus.MOD_ID);
-    private static InputBindingSupplier openConfig;
+    /** Looking through a spyglass (or zooming): LB/RB zoom, Y and X drive Spyglass Astronomy. */
+    public static final Identifier SCOPED = id("scoped");
+    /** Inventory/container screens and JEI's recipe screen, no text field focused: RS shows recipes or uses. */
+    public static final Identifier JEI_KEYS = id("jei_keys");
+    /** JEI's recipe screen: Y goes back to the previous recipes. */
+    public static final Identifier JEI_RECIPES = id("jei_recipes");
+
+    public static final ActionAccessor[] SPELL_SLOTS = new ActionAccessor[8];
+    public static ActionAccessor SPYGLASS;
+    public static ActionAccessor CRAWL;
+    public static ActionAccessor DROP_ONE;
+    public static ActionAccessor ZOOM_IN;
+    public static ActionAccessor ZOOM_OUT;
+    public static ActionAccessor ASTRONOMY_MODE;
+    public static ActionAccessor ASTRONOMY_INFO;
+    public static ActionAccessor JEI_SHOW_RECIPE;
+    public static ActionAccessor JEI_SHOW_USES;
+    public static ActionAccessor JEI_RECIPE_BACK;
+
+    private static final Component CATEGORY = Component.translatable("gameoverse_controller_plus.title");
 
     @Override
-    public void onControlifyPreInit(PreInitContext ctx) {
-        openConfig = ctx.bindings().registerBinding(b -> b
-                .id(ControllerPlus.MOD_ID, "open_config")
-                .name(Component.translatable("gameoverse_controller_plus.binding.open_config"))
-                .description(Component.translatable("gameoverse_controller_plus.binding.open_config.desc"))
-                .category(Component.translatable("gameoverse_controller_plus.title"))
-                .allowedContexts(BindContext.IN_GAME)
-                .radialCandidate(true));
-    }
-
-    @Override
-    public void onControlifyInit(InitContext ctx) {
-        ControlifyEvents.CONTROLLER_DISCONNECTED.register(e -> ControllerPlus.get().onDisconnected(e.controller()));
-        ControlifyEvents.INPUT_MODE_CHANGED.register(e -> {
-            if (!e.mode().isController()) ControllerPlus.get().resetAll();
+    public void onControlifyInitialize() {
+        ActionEvents.REGISTER_LAYERS.subscribeForever(layers -> {
+            layers.layer(SCOPED)
+                    .mode(ActionLayerMode.OVERLAY)
+                    .activeWhen(mc -> mc.screen == null && Scoping.isScoped(mc))
+                    .requires(BuiltinActionLayers.IN_GAME)
+                    .above(BuiltinActionLayers.IN_GAME)
+                    .below(BuiltinActionLayers.ANY_SCREEN)
+                    .register();
+            layers.layer(JEI_KEYS)
+                    .mode(ActionLayerMode.OVERLAY)
+                    .activeWhen(mc -> Screens.jeiKeys(mc.screen))
+                    .requires(BuiltinActionLayers.ANY_SCREEN)
+                    .above(BuiltinActionLayers.V_MOUSE_CURSOR)
+                    .below(BuiltinActionLayers.RADIAL_MENU)
+                    .register();
+            layers.layer(JEI_RECIPES)
+                    .mode(ActionLayerMode.OVERLAY)
+                    .activeWhen(mc -> Screens.jeiKeys(mc.screen) && Screens.isJeiRecipes(mc.screen))
+                    .requires(JEI_KEYS)
+                    .above(JEI_KEYS)
+                    .below(BuiltinActionLayers.RADIAL_MENU)
+                    .register();
         });
-        ControlifyEvents.ACTIVE_CONTROLLER_TICKED.register(e -> {
-            if (openConfig == null) return;
-            InputBinding binding = openConfig.onOrNull(e.controller());
-            if (binding != null && binding.justPressed()) {
-                Minecraft mc = Minecraft.getInstance();
-                mc.setScreen(ConfigScreen.create(mc.screen));
+        ActionEvents.REGISTER_ACTIONS.subscribeForever(actions -> {
+            for (int i = 0; i < SPELL_SLOTS.length; i++) {
+                SPELL_SLOTS[i] = actions.register(spec("spell_slot_" + (i + 1), BuiltinActionLayers.IN_GAME));
+            }
+            SPYGLASS = actions.register(spec("spyglass", BuiltinActionLayers.IN_GAME));
+            CRAWL = actions.register(spec("crawl", BuiltinActionLayers.IN_GAME));
+            DROP_ONE = actions.register(spec("drop_one", BuiltinActionLayers.IN_GAME));
+            ZOOM_IN = actions.register(spec("zoom_in", SCOPED));
+            ZOOM_OUT = actions.register(spec("zoom_out", SCOPED));
+            ASTRONOMY_MODE = actions.register(spec("astronomy_mode", SCOPED));
+            ASTRONOMY_INFO = actions.register(spec("astronomy_info", SCOPED));
+            JEI_SHOW_RECIPE = actions.register(spec("jei_show_recipe", JEI_KEYS));
+            JEI_SHOW_USES = actions.register(spec("jei_show_uses", JEI_KEYS));
+            JEI_RECIPE_BACK = actions.register(spec("jei_recipe_back", JEI_RECIPES));
+        });
+        // Our crawl and spyglass toggles hold these keys themselves; Controlify's automatic actions for them would
+        // write the same keys every frame and release them under us.
+        ActionEvents.REGISTER_PROXIES.subscribeForever(proxies -> {
+            for (String name : new String[] {ControllerPlus.CRAWL_KEY, ControllerPlus.SPYGLASS_KEY}) {
+                KeyMapping key = KeyMapping.get(name);
+                if (key != null) proxies.dontAutoProxyKeyMapping(key);
             }
         });
+        ControllerEvents.CONTROLLER_DISCONNECTED.subscribeForever(e -> ControllerPlus.get().releaseAll());
+        ControlifyEvents.INPUT_MODE_CHANGED.subscribeForever(e -> {
+            if (!e.mode().isController()) ControllerPlus.get().releaseAll();
+        });
     }
 
-    @Override
-    public void onControllersDiscovered(ControlifyApi api) {
-        // The input hook confirms itself on its first run (HookStatus.confirmMaskHook); a controller that is in use but
-        // never produces that log line means the hook didn't apply for this Controlify version.
+    private static ActionSpec spec(String path, Identifier layer) {
+        return ActionSpec.builder().id(id(path)).category(CATEGORY).layer(layer).build();
     }
+
+    static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(ControllerPlus.MOD_ID, path);
+    }
+
 }

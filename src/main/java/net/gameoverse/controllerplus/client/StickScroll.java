@@ -1,7 +1,5 @@
 package net.gameoverse.controllerplus.client;
 
-import dev.isxander.controlify.bindings.ControlifyBindings;
-import dev.isxander.controlify.controller.ControllerEntity;
 import java.util.Map;
 import net.gameoverse.controllerplus.engine.StickScroller;
 import net.gameoverse.controllerplus.mixin.MouseHandlerInvoker;
@@ -10,7 +8,7 @@ import net.minecraft.client.gui.screens.Screen;
 
 /**
  * Right-stick scrolling in screens that need whole wheel notches (see {@link StickScroller}).
- * Called from Controlify's {@code VirtualMouseHandler.handleScroll} (once per controller tick while
+ * Called from Controlify's {@code VirtualMouseState.updateScroll} (every frame while
  * the virtual mouse is on); for a screen in {@link #RATES} Controlify's own fractional scroll is
  * skipped and whole notches go through {@code MouseHandler.onScroll} at the cursor instead, the
  * same path as a mouse wheel. Every other screen keeps Controlify's scrolling.
@@ -47,6 +45,7 @@ public final class StickScroll {
 
     private static final StickScroller SCROLLER = new StickScroller();
     private static Screen lastScreen;
+    private static long lastNanos;
 
     private StickScroll() {
     }
@@ -61,23 +60,25 @@ public final class StickScroll {
     }
 
     /**
-     * @return true when this screen is handled here (Controlify's scroll must be skipped)
+     * Called from Controlify's {@code VirtualMouseState.updateScroll} (every frame while the virtual mouse scrolls).
+     *
+     * @return true when this screen is handled here (Controlify's fractional scroll must be skipped)
      */
-    public static boolean handle(ControllerEntity controller) {
-        if (!ControllerPlus.get().config().stickScroll) return false;
+    public static boolean handle(double deflection) {
         Minecraft mc = Minecraft.getInstance();
         Screen screen = mc.screen;
         if (screen == null) return false;
-        double rate = rateFor(screen);
+        long now = System.nanoTime();
         if (screen != lastScreen) {
             lastScreen = screen;
+            lastNanos = now;
             SCROLLER.reset();
         }
+        double rate = rateFor(screen);
         if (rate <= 0) return false;
-
-        double deflection = ControlifyBindings.VMOUSE_SCROLL_UP.on(controller).analogueNow()
-                - ControlifyBindings.VMOUSE_SCROLL_DOWN.on(controller).analogueNow();
-        int notches = SCROLLER.tick(deflection, rate);
+        double seconds = Math.min(0.25, Math.max(0, (now - lastNanos) / 1e9));
+        lastNanos = now;
+        int notches = SCROLLER.step(deflection, rate, seconds);
         int step = Integer.signum(notches);
         long window = mc.getWindow().handle();
         // One call per notch: sign-only screens count calls, not amounts.

@@ -3,7 +3,6 @@ package net.gameoverse.controllerplus.mixin;
 import net.fabricmc.loader.api.FabricLoader;
 import java.util.List;
 import java.util.Set;
-import net.gameoverse.controllerplus.client.HookStatus;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodInsnNode;
@@ -23,23 +22,13 @@ public final class ControllerPlusMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
-        if (mixinClassName.endsWith("InputComponentMixin")) {
-            // MixinExtras applies @WrapOperation after this callback, so the call isn't visible yet; the handler
-            // confirms itself on its first run instead (HookStatus.confirmMaskHook).
-            HookStatus.maskHookChecked = true;
-        } else if (mixinClassName.endsWith("InputBindingImplMixin")) {
-            boolean ok = callsHandler(targetClass, "pushState", "gcp$forceHeldBinding");
-            HookStatus.forceHookApplied = ok;
-            HookStatus.forceHookChecked = true;
-            report(ok, targetClassName, "held binding (InputBindingImpl.pushState)",
-                    "Hold-while and toggle actions on Controlify bindings fall back to short presses.");
-        } else if (mixinClassName.endsWith("VirtualMouseHandlerMixin")) {
-            if (callsHandler(targetClass, "handleScroll", "gcp$stickScroll")) {
-                LOG.info("Controlify hook applied: stick scrolling (VirtualMouseHandler.handleScroll)");
+        if (mixinClassName.endsWith("VirtualMouseStateMixin")) {
+            if (callsHandler(targetClass, "updateScroll", "gcp$stickScroll")) {
+                LOG.info("Controlify hook applied: stick scrolling (VirtualMouseState.updateScroll)");
             } else {
                 LOG.warn("Controlify hook NOT applied: stick scrolling; the Guide, Field Guide, Scholar books and other "
                         + "whole-notch screens scroll with Controlify's own (fractional) scrolling. "
-                        + "Controlify's VirtualMouseHandler.handleScroll changed.");
+                        + "Controlify's VirtualMouseState.updateScroll changed.");
             }
         } else if (mixinClassName.endsWith("KeyBindingViewModelMixin") || mixinClassName.endsWith("SpellHotBarWidgetMixin")) {
             boolean label = mixinClassName.endsWith("KeyBindingViewModelMixin");
@@ -50,27 +39,6 @@ public final class ControllerPlusMixinPlugin implements IMixinConfigPlugin {
                 LOG.warn("Spell Engine hook NOT applied: spell hotbar controller glyphs ({}); the spell hotbar shows "
                         + "keyboard keys. Spell Engine's HudRenderHelper changed.", method);
             }
-        } else if (mixinClassName.endsWith("GuideInstanceImplMixin")) {
-            boolean filter = callsHandler(targetClass, "update", "gcp$filterGuideRules");
-            boolean append = callsHandler(targetClass, "update", "gcp$appendGuideLines");
-            if (filter && append) {
-                LOG.info("Controlify hook applied: in-game button guide (GuideInstanceImpl.update)");
-            } else {
-                // Not worth the boxed error: only the guide hints are lost, every bind still works.
-                LOG.warn("Controlify hook NOT applied: in-game button guide (filter {}, lines {}); the button guide "
-                        + "shows Controlify's own entries only. Controlify's GuideInstanceImpl.update changed.", filter, append);
-            }
-        }
-    }
-
-    private static void report(boolean ok, String target, String what, String consequence) {
-        if (ok) {
-            LOG.info("Controlify hook applied: {}", what);
-        } else {
-            LOG.error("==========================================================================");
-            LOG.error("Controlify hook NOT applied: {} in {}.", what, target);
-            LOG.error("{} Controlify's internals changed; the mixin targets need a recheck.", consequence);
-            LOG.error("==========================================================================");
         }
     }
 

@@ -1,8 +1,6 @@
 package net.gameoverse.controllerplus.client;
 
-import java.util.EnumSet;
-import java.util.Set;
-import net.gameoverse.controllerplus.engine.InputContext;
+import net.fabricmc.loader.api.FabricLoader;
 import net.gameoverse.controllerplus.mixin.CreativeModeInventoryScreenAccessor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -10,28 +8,22 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 
-/** Which advanced-bind contexts are active for the open screen. */
-final class Contexts {
+/** Which screens get our JEI keys. */
+final class Screens {
+    private static final boolean JEI = FabricLoader.getInstance().isModLoaded("jei");
     private static final String JEI_RECIPES = "mezz.jei.gui.recipes.RecipesGui";
-    private static final Set<InputContext> GAME = EnumSet.of(InputContext.GAME);
-    private static final Set<InputContext> NONE = EnumSet.noneOf(InputContext.class);
-    private static final Set<InputContext> SCREEN = EnumSet.of(InputContext.SCREEN);
-    private static final Set<InputContext> RECIPES = EnumSet.of(InputContext.SCREEN, InputContext.RECIPE_SCREEN);
 
-    private Contexts() {
+    private Screens() {
     }
 
     /**
-     * No screen: in game. An inventory/container screen: screen binds. JEI's recipe screen: screen
-     * and recipe-screen binds. Any other screen, or any screen with a text field focused (anvil name,
-     * creative or JEI search, sign...): none, so typing and Controlify's own navigation are untouched.
+     * An inventory/container screen or JEI's recipe screen, with no text field focused (anvil name, creative or JEI
+     * search, sign...), so typing and Controlify's own navigation are untouched.
      */
-    static Set<InputContext> of(Screen screen) {
-        if (screen == null) return GAME;
-        boolean recipes = isJeiRecipes(screen);
-        if (!recipes && !(screen instanceof AbstractContainerScreen<?>)) return NONE;
-        if (textFocused(screen)) return NONE;
-        return recipes ? RECIPES : SCREEN;
+    static boolean jeiKeys(Screen screen) {
+        if (!JEI || screen == null) return false;
+        if (!(screen instanceof AbstractContainerScreen<?>) && !isJeiRecipes(screen)) return false;
+        return !textFocused(screen);
     }
 
     static boolean isJeiRecipes(Screen screen) {

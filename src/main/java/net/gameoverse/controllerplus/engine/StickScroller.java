@@ -1,7 +1,7 @@
 package net.gameoverse.controllerplus.engine;
 
 /**
- * Turns a stick deflection into whole mouse wheel notches, one controller tick (50 ms) at a time.
+ * Turns a stick deflection into whole mouse wheel notches.
  * <p>Controlify's virtual mouse scrolls by fractions of a notch every frame. Screens that read the
  * wheel as whole steps get nothing (Oracle Index truncates each call to an int) or a full step per
  * frame (page turns and zoom levels that read only the sign). This hands them whole notches: the
@@ -22,6 +22,15 @@ public final class StickScroller {
      * @return notches this tick, positive = up
      */
     public int tick(double deflection, double maxPerSecond) {
+        return step(deflection, maxPerSecond, 1.0 / TICKS_PER_SECOND);
+    }
+
+    /**
+     * Same as {@link #tick} for any elapsed time (Controlify 4 scrolls once per frame).
+     *
+     * @param seconds time since the previous call
+     */
+    public int step(double deflection, double maxPerSecond, double seconds) {
         double magnitude = Math.min(1.0, Math.abs(deflection));
         if (magnitude <= DEADZONE || !(maxPerSecond > 0)) {
             reset();
@@ -32,7 +41,7 @@ public final class StickScroller {
             direction = dir;
             accumulated = 1.0; // first notch at once
         } else {
-            accumulated += (magnitude - DEADZONE) / (1.0 - DEADZONE) * maxPerSecond / TICKS_PER_SECOND;
+            accumulated += (magnitude - DEADZONE) / (1.0 - DEADZONE) * maxPerSecond * seconds;
         }
         int notches = (int) (accumulated + 1e-9); // no lost notch to rounding
         accumulated -= notches;

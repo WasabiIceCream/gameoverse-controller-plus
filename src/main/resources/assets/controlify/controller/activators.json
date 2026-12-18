@@ -1,0 +1,107 @@
+{
+  "gameoverse_controller_plus:spell_slot_1": {
+    "type": "span"
+  },
+  "gameoverse_controller_plus:spell_slot_2": {
+    "type": "span"
+  },
+  "gameoverse_controller_plus:spell_slot_3": {
+    "type": "span"
+  },
+  "gameoverse_controller_plus:spell_slot_4": {
+    "type": "span"
+  },
+  "gameoverse_controller_plus:spell_slot_5": {
+    "type": "span"
+  },
+  "gameoverse_controller_plus:spell_slot_6": {
+    "type": "span"
+  },
+  "gameoverse_controller_plus:spell_slot_7": {
+    "type": "span"
+  },
+  "gameoverse_controller_plus:spell_slot_8": {
+    "type": "span"
+  },
+  "gameoverse_controller_plus:spyglass": {
+    "type": "pulse",
+    "gesture": "long_press"
+  },
+  "gameoverse_controller_plus:crawl": {
+    "type": "pulse",
+    "gesture": "tap"
+  },
+  "gameoverse_controller_plus:drop_one": {
+    "type": "pulse_repeat_latch",
+    "source_latch": {
+      "type": "span",
+      "gesture": "long_hold"
+    },
+    "initial_delay_ms": 0,
+    "repeat_delay_ms": 150
+  },
+  "gameoverse_controller_plus:zoom_in": {
+    "type": "pulse_repeat_latch",
+    "source_latch": "span",
+    "initial_delay_ms": 300,
+    "repeat_delay_ms": 100
+  },
+  "gameoverse_controller_plus:zoom_out": {
+    "type": "pulse_repeat_latch",
+    "source_latch": "span",
+    "initial_delay_ms": 300,
+    "repeat_delay_ms": 100
+  },
+  "gameoverse_controller_plus:astronomy_mode": {
+    "type": "pulse",
+    "gesture": "press"
+  },
+  "gameoverse_controller_plus:astronomy_info": {
+    "type": "pulse",
+    "gesture": "press"
+  },
+  "gameoverse_controller_plus:jei_show_recipe": {
+    "type": "pulse",
+    "gesture": "tap"
+  },
+  "gameoverse_controller_plus:jei_show_uses": {
+    "type": "pulse",
+    "gesture": "long_press"
+  },
+  "gameoverse_controller_plus:jei_recipe_back": {
+    "type": "pulse",
+    "gesture": "tap"
+  },
+  "controlify_modded:key.puffish_skills.open": {
+    "type": "pulse",
+    "gesture": "press"
+  },
+  "controlify_modded:key.oracle_index.open": {
+    "type": "pulse",
+    "gesture": "long_press"
+  },
+  "controlify_modded:key.apotheosis.open_world_tier_select": {
+    "type": "pulse",
+    "gesture": "long_press"
+  },
+  "controlify_modded:mapstitch.key.open_world_map": {
+    "type": "pulse",
+    "gesture": "tap"
+  },
+  "controlify_modded:key.hotbarslotcycling.cycle_left": {
+    "type": "pulse",
+    "gesture": "tap"
+  },
+  "controlify_modded:key.apotheosis.toggle_attribute_bonuses": {
+    "type": "pulse",
+    "gesture": "tap"
+  },
+  "controlify:next_slot": {
+    "type": "pulse",
+    "gesture": "tap"
+  },
+  "controlify:prev_slot": {
+    "type": "pulse",
+    "gesture": "tap"
+  }
+}

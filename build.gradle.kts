@@ -22,9 +22,9 @@ dependencies {
     // Compiled against the installed jars (reference-jars/, not committed; copy them from the
     // Working instance's mods folder) and provided at runtime by those same mods.
     compileOnly(files(
-        "reference-jars/controlify-3.5.3+mc26.1-universal.jar",
-        "reference-jars/yet_another_config_lib_v3-3.9.7+26.1-fabric.jar",
-        "reference-jars/modmenu-18.0.1.jar",
+        "reference-jars/controlify-4.1.0+mc26.1.2-universal.jar",
+        
+        
         "reference-jars/spell_engine-fabric-1.10.9+26.1.2.jar"
     ))
 

@@ -2,15 +2,12 @@
   "schemaVersion": 1,
   "id": "gameoverse_controller_plus",
   "version": "${version}",
-
   "name": "Gameoverse Controller Plus",
-  "description": "Hold, multi-tap, chord and modifier-layer controller binds on top of Controlify: spell hotbar on LB/RB layers, tap/hold splits for overloaded buttons, Spyglass Astronomy while scoped, JEI recipes and uses in inventories, whole-step right-stick scrolling in the Guide and other book screens.",
+  "description": "Controlify 4 layout for Gameoverse: spell hotbar on LB/RB chords, tap and long-press splits for overloaded buttons, spyglass and crawl toggles, Spyglass Astronomy while scoped, JEI recipes and uses in inventories, whole-step right-stick scrolling in the Guide and other book screens.",
   "authors": [
     "WasabiIceCream"
   ],
-
   "license": "MIT",
-
   "environment": "client",
   "entrypoints": {
     "client": [
@@ -18,9 +15,6 @@
     ],
     "controlify": [
       "net.gameoverse.controllerplus.client.ControllerPlusControlify"
-    ],
-    "modmenu": [
-      "net.gameoverse.controllerplus.client.ModMenuIntegration"
     ]
   },
   "mixins": [
@@ -31,13 +25,11 @@
     "fabric-api": "*",
     "minecraft": ">=26.1 <26.2",
     "java": ">=25",
-    "controlify": ">=3.5.3 <3.6",
-    "yet_another_config_lib_v3": ">=3.9"
+    "controlify": ">=4.1.0 <4.2"
   },
   "suggests": {
     "spell_engine": "*",
     "spyglass_astronomy": "*",
-    "jei": "*",
-    "modmenu": "*"
+    "jei": "*"
   }
 }

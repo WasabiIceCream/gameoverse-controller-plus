@@ -80,4 +80,14 @@ class StickScrollerTest {
         StickScroller s = new StickScroller();
         assertEquals(0, total(s, 1.0, 0, 20));
     }
+
+    @Test
+    void perFrameStepsMatchTheRate() {
+        // Controlify 4 scrolls every frame: one second at 60 fps, full deflection, 10 notches/s.
+        StickScroller s = new StickScroller();
+        int total = 0;
+        for (int frame = 0; frame < 60; frame++) total += s.step(1.0, 10.0, 1.0 / 60.0);
+        // The first notch comes at once, then 10 per second.
+        org.junit.jupiter.api.Assertions.assertTrue(total >= 10 && total <= 11, "got " + total);
+    }
 }

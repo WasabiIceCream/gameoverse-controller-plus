@@ -6,13 +6,10 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "CreativeModeInventoryScreenAccessor",
-    "GuideInstanceImplMixin",
-    "InputBindingImplMixin",
-    "InputComponentMixin",
     "KeyMappingAccessor",
     "KeyboardHandlerInvoker",
     "MouseHandlerInvoker",
-    "VirtualMouseHandlerMixin",
+    "VirtualMouseStateMixin",
     "spell.KeyBindingViewModelMixin",
     "spell.SpellHotBarWidgetMixin"
   ],
