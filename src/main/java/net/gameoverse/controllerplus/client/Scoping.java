@@ -7,7 +7,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Inventory;
 
 /** "Is the player scoped?" for the scoped layer, and the mouse wheel step its zoom actions emit. */
-final class Scoping {
+public final class Scoping {
     private static final String OK_ZOOMER_ZOOM = "key.ok_zoomer.zoom";
 
     private Scoping() {
@@ -18,7 +18,7 @@ final class Scoping {
      * makes {@code Player.isScoping()} return true while its {@code force_spyglass} flag is set.
      * Ok Zoomer (not in the pack as of 1.0.1): its zoom key held down, if it is installed.
      */
-    static boolean isScoped(Minecraft mc) {
+    public static boolean isScoped(Minecraft mc) {
         LocalPlayer player = mc.player;
         if (player == null) return false;
         if (player.isScoping()) return true;

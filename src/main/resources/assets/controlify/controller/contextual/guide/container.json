@@ -1,0 +1,30 @@
+{
+  "rules": [
+    {
+      "for": "gameoverse_controller_plus:jei_show_recipe",
+      "where": "right",
+      "if": {
+        "any_of": [
+          "controlify:hovering_item",
+          "controlify:cursor_outside_container"
+        ]
+      },
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.recipes"
+      }
+    },
+    {
+      "for": "gameoverse_controller_plus:jei_show_uses",
+      "where": "right",
+      "if": {
+        "any_of": [
+          "controlify:hovering_item",
+          "controlify:cursor_outside_container"
+        ]
+      },
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.uses"
+      }
+    }
+  ]
+}

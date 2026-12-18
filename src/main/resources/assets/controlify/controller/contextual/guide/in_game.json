@@ -1,0 +1,86 @@
+{
+  "rules": [
+    {
+      "for": "gameoverse_controller_plus:spyglass",
+      "where": "right",
+      "if": "gameoverse_controller_plus:spyglass_toggled",
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.stop_spyglass"
+      }
+    },
+    {
+      "for": "gameoverse_controller_plus:zoom_in",
+      "where": "left",
+      "if": true,
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.zoom_in"
+      }
+    },
+    {
+      "for": "gameoverse_controller_plus:zoom_out",
+      "where": "left",
+      "if": true,
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.zoom_out"
+      }
+    },
+    {
+      "for": "gameoverse_controller_plus:astronomy_mode",
+      "where": "left",
+      "if": "gameoverse_controller_plus:star_mode_0",
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.star_mode.0"
+      }
+    },
+    {
+      "for": "gameoverse_controller_plus:astronomy_mode",
+      "where": "left",
+      "if": "gameoverse_controller_plus:star_mode_1",
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.star_mode.1"
+      }
+    },
+    {
+      "for": "gameoverse_controller_plus:astronomy_mode",
+      "where": "left",
+      "if": "gameoverse_controller_plus:star_mode_2",
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.star_mode.2"
+      }
+    },
+    {
+      "for": "gameoverse_controller_plus:astronomy_info",
+      "where": "left",
+      "if": true,
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.star_info"
+      }
+    },
+    {
+      "for": "controlify:attack",
+      "where": "right",
+      "if": {
+        "all_of": [
+          "gameoverse_controller_plus:scoped",
+          "gameoverse_controller_plus:star_mode_1"
+        ]
+      },
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.draw"
+      }
+    },
+    {
+      "for": "controlify:attack",
+      "where": "right",
+      "if": {
+        "all_of": [
+          "gameoverse_controller_plus:scoped",
+          "gameoverse_controller_plus:star_mode_2"
+        ]
+      },
+      "then": {
+        "translate": "gameoverse_controller_plus.guide.select"
+      }
+    }
+  ]
+}

@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.fabricmc.loader.api.FabricLoader;
+import net.gameoverse.controllerplus.compat.JeiBridge;
 import net.gameoverse.controllerplus.compat.ScreenKeys;
 import net.gameoverse.controllerplus.compat.SpellSlots;
 import net.gameoverse.controllerplus.compat.SpyglassAstronomy;
@@ -66,6 +67,11 @@ public final class ControllerPlus {
 
     public static ControllerPlus get() {
         return INSTANCE;
+    }
+
+    /** Whether our spyglass toggle is holding the spyglass up. */
+    public boolean spyglassToggled() {
+        return spyglassOn;
     }
 
     public void onClientTick(Minecraft mc) {
@@ -151,9 +157,10 @@ public final class ControllerPlus {
             mc.getConnection().sendCommand("sga:info"); // a Fabric client command, run locally
         }
 
-        List<String> screenKeys = new ArrayList<>(3);
-        if (pulse(JEI_SHOW_RECIPE, controller)) screenKeys.add("key.jei.showRecipe");
-        if (pulse(JEI_SHOW_USES, controller)) screenKeys.add("key.jei.showUses");
+        // Recipes and uses through JEI's API (JeiBridge); back has no API, so it stays a key press.
+        if (pulse(JEI_SHOW_RECIPE, controller)) JeiBridge.show(false);
+        if (pulse(JEI_SHOW_USES, controller)) JeiBridge.show(true);
+        List<String> screenKeys = new ArrayList<>(1);
         if (pulse(JEI_RECIPE_BACK, controller)) screenKeys.add("key.jei.recipeBack");
         for (String key : screenKeys) ScreenKeys.press(key);
 

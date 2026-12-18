@@ -23,8 +23,7 @@ dependencies {
     // Working instance's mods folder) and provided at runtime by those same mods.
     compileOnly(files(
         "reference-jars/controlify-4.1.0+mc26.1.2-universal.jar",
-        
-        
+        "reference-jars/jei-26.1.2-fabric-29.54.0.123.jar",
         "reference-jars/spell_engine-fabric-1.10.9+26.1.2.jar"
     ))
 

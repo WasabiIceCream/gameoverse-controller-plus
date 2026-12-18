@@ -5,11 +5,13 @@
   "plugin": "net.gameoverse.controllerplus.mixin.ControllerPlusMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "AbstractContainerScreenAccessor",
     "CreativeModeInventoryScreenAccessor",
     "KeyMappingAccessor",
     "KeyboardHandlerInvoker",
     "MouseHandlerInvoker",
     "VirtualMouseStateMixin",
+    "astronomy.SpyglassAstronomyClientMixin",
     "spell.KeyBindingViewModelMixin",
     "spell.SpellHotBarWidgetMixin"
   ],

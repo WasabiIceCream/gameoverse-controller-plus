@@ -1,5 +1,27 @@
 # DEVLOG
 
+## 2026-12-17/18: 2.0.0-2.0.2, rewrite for Controlify 4.1
+
+Controlify 4 replaced the 3.x binding API (every package moved; actions, activators, default binds and button guides
+are resource data; chords, tap/long press/hold and repeats are built in), so 1.x's trigger engine, input masking, guide
+hook and bind screen were dropped and the layout became `default_bind/default.json` + `activators.json`. Java keeps
+what data can't express (see README "How it works"). Behaviour changes: D-right tap = boots toggle, long hold = radial
+menu (a v4 radial menu must be a hold); LB/RB hotbar are taps (they're chord modifiers); multi-tap and the custom bind
+screen are gone. Tested in game with the user's controller on 2026-12-18; everything worked except:
+
+- Scoped and JEI button-guide lines were missing (1.x drew them through its guide hook). 2.0.1: guide rule files plus
+  `GuideFacts` (an IN_GAME contributor: scoped, spyglass_toggled, star_mode_0..2). Rules only show for reachable
+  actions, so our layers gate them.
+- Spyglass Astronomy's Y "did nothing": its `update()` sets `editMode = 0` every tick unless a spyglass is in the main
+  or off hand, and Spyglass Improvements (our D-up toggle) scopes from the inventory/belt slot. The mode changed for
+  one tick (a constellation name flashed) and reset. 2.0.2: optional mixin on `isntHoldingSpyglass` returns false while
+  scoped. Purple ring = draw mode, green = select (its two scope textures).
+- RS recipes/uses did nothing. Debug logging showed the action firing, `ScreenKeys` sending R/U with the cursor on the
+  slot, and JEI ignoring it (each press logged three GLFW "Invalid key -1" errors; the cause inside JEI 29.54 wasn't
+  traced). 2.0.2: `JeiBridge`, a JEI plugin opening recipes/uses through `IRecipesGui.show` for the ingredient under
+  the cursor (JEI list, bookmarks, recipe screen, else the hovered slot via an `AbstractContainerScreen` accessor).
+  "Previous recipes" (no API) stays a Backspace press and works.
+
 ## 2026-10-02: 1.0.10, crawl toggle stays on while there's no room to stand
 
 User report: toggle crawl, crawl into a one-block gap, tap D-down again while inside: the toggle desynced, like the

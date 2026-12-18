@@ -15,6 +15,9 @@
     ],
     "controlify": [
       "net.gameoverse.controllerplus.client.ControllerPlusControlify"
+    ],
+    "jei_mod_plugin": [
+      "net.gameoverse.controllerplus.compat.JeiBridge"
     ]
   },
   "mixins": [

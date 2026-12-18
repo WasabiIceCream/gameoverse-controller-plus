@@ -30,6 +30,13 @@ public final class ControllerPlusMixinPlugin implements IMixinConfigPlugin {
                         + "whole-notch screens scroll with Controlify's own (fractional) scrolling. "
                         + "Controlify's VirtualMouseState.updateScroll changed.");
             }
+        } else if (mixinClassName.endsWith("SpyglassAstronomyClientMixin")) {
+            if (callsHandler(targetClass, "isntHoldingSpyglass", "gcp$scopingCountsAsHolding")) {
+                LOG.info("Spyglass Astronomy hook applied: star mode kept while scoping without a spyglass in hand");
+            } else {
+                LOG.warn("Spyglass Astronomy hook NOT applied: its star mode resets unless a spyglass is held in hand. "
+                        + "SpyglassAstronomyClient.isntHoldingSpyglass changed.");
+            }
         } else if (mixinClassName.endsWith("KeyBindingViewModelMixin") || mixinClassName.endsWith("SpellHotBarWidgetMixin")) {
             boolean label = mixinClassName.endsWith("KeyBindingViewModelMixin");
             String method = label ? "from" : "drawKeybinding";
@@ -64,6 +71,7 @@ public final class ControllerPlusMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         // Spell Engine's hotbar glyphs only when Spell Engine is installed (its classes are compile-only).
+        if (mixinClassName.contains(".mixin.astronomy.")) return FabricLoader.getInstance().isModLoaded("spyglass_astronomy");
         return !mixinClassName.contains(".mixin.spell.") || FabricLoader.getInstance().isModLoaded("spell_engine");
     }
 

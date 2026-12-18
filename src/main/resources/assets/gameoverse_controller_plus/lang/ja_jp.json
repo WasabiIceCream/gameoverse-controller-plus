@@ -37,5 +37,16 @@
   "controlify.action.gameoverse_controller_plus.jei_show_uses": "使い道",
   "controlify.action.gameoverse_controller_plus.jei_show_uses.desc": "インベントリやレシピ画面で、カーソル下のアイテムの使い道を表示する。",
   "controlify.action.gameoverse_controller_plus.jei_recipe_back": "前のレシピ",
-  "controlify.action.gameoverse_controller_plus.jei_recipe_back.desc": "レシピ画面で、前に表示していたレシピに戻る。"
+  "controlify.action.gameoverse_controller_plus.jei_recipe_back.desc": "レシピ画面で、前に表示していたレシピに戻る。",
+  "gameoverse_controller_plus.guide.stop_spyglass": "望遠鏡をしまう",
+  "gameoverse_controller_plus.guide.zoom_in": "ズームイン",
+  "gameoverse_controller_plus.guide.zoom_out": "ズームアウト",
+  "gameoverse_controller_plus.guide.star_mode.0": "モード：星座を描く",
+  "gameoverse_controller_plus.guide.star_mode.1": "モード：星を選ぶ",
+  "gameoverse_controller_plus.guide.star_mode.2": "モード：通常の表示",
+  "gameoverse_controller_plus.guide.star_info": "選んだものの情報",
+  "gameoverse_controller_plus.guide.draw": "長押し：線を描く",
+  "gameoverse_controller_plus.guide.select": "選ぶ",
+  "gameoverse_controller_plus.guide.recipes": "レシピ",
+  "gameoverse_controller_plus.guide.uses": "長押し：使い道"
 }

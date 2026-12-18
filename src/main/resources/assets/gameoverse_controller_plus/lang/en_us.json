@@ -37,5 +37,16 @@
   "controlify.action.gameoverse_controller_plus.jei_show_uses": "Uses",
   "controlify.action.gameoverse_controller_plus.jei_show_uses.desc": "In an inventory or the recipe screen: what the item under the cursor is used in.",
   "controlify.action.gameoverse_controller_plus.jei_recipe_back": "Previous recipes",
-  "controlify.action.gameoverse_controller_plus.jei_recipe_back.desc": "In the recipe screen: back to the recipes shown before."
+  "controlify.action.gameoverse_controller_plus.jei_recipe_back.desc": "In the recipe screen: back to the recipes shown before.",
+  "gameoverse_controller_plus.guide.stop_spyglass": "Put away spyglass",
+  "gameoverse_controller_plus.guide.zoom_in": "Zoom in",
+  "gameoverse_controller_plus.guide.zoom_out": "Zoom out",
+  "gameoverse_controller_plus.guide.star_mode.0": "Mode: draw constellations",
+  "gameoverse_controller_plus.guide.star_mode.1": "Mode: select stars",
+  "gameoverse_controller_plus.guide.star_mode.2": "Mode: normal view",
+  "gameoverse_controller_plus.guide.star_info": "Info on selected",
+  "gameoverse_controller_plus.guide.draw": "Hold: draw a line",
+  "gameoverse_controller_plus.guide.select": "Select",
+  "gameoverse_controller_plus.guide.recipes": "Recipes",
+  "gameoverse_controller_plus.guide.uses": "Hold: uses"
 }

@@ -2,6 +2,7 @@ package net.gameoverse.controllerplus.client;
 
 import dev.isxander.controlify.api.ControlifyEntrypoint;
 import dev.isxander.controlify.api.ControlifyEvents;
+import dev.isxander.controlify.api.contextual.BuiltinContextualDomains;
 import dev.isxander.controlify.api.action.ActionAccessor;
 import dev.isxander.controlify.api.action.ActionEvents;
 import dev.isxander.controlify.api.action.ActionLayerMode;
@@ -89,6 +90,13 @@ public final class ControllerPlusControlify implements ControlifyEntrypoint {
                 if (key != null) proxies.dontAutoProxyKeyMapping(key);
             }
         });
+        // Facts for our button guide rules (assets/controlify/controller/contextual/guide/*.json). A rule only shows
+        // while its action is reachable, so the scoped and JEI lines already follow our layers.
+        try {
+            BuiltinContextualDomains.IN_GAME.registerContributor((context, sink) -> GuideFacts.inGame(sink));
+        } catch (RuntimeException | LinkageError e) {
+            org.slf4j.LoggerFactory.getLogger(ControllerPlus.MOD_ID).warn("Could not add Controller Plus guide facts; scoped hints are off", e);
+        }
         ControllerEvents.CONTROLLER_DISCONNECTED.subscribeForever(e -> ControllerPlus.get().releaseAll());
         ControlifyEvents.INPUT_MODE_CHANGED.subscribeForever(e -> {
             if (!e.mode().isController()) ControllerPlus.get().releaseAll();
